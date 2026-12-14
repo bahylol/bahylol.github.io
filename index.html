@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bahy's Blog</title>
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-  <link rel="stylesheet" href="assets/style.css?v=15">
+  <link rel="stylesheet" href="assets/style.css?v=16">
 </head>
 <body>
   <header class="site-header">
@@ -28,8 +28,8 @@
     &copy; <span id="year"></span> Bahy.
   </footer>
 
-  <script src="assets/posts.js?v=15"></script>
-  <script src="assets/site.js?v=15"></script>
+  <script src="assets/posts.js?v=16"></script>
+  <script src="assets/site.js?v=16"></script>
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
 
@@ -43,7 +43,7 @@
         .map(
           (post) => `
           <a class="post-card" href="post.html?post=${encodeURIComponent(post.slug)}">
-            <img class="post-cover" src="${escapeHtml(post.cover || "assets/images/htb-coae-result.webp")}" alt="" loading="lazy">
+            <img class="post-cover" src="${escapeHtml(post.cover || "assets/images/htb-coae-cover.png")}" alt="" loading="lazy">
             <div class="post-card-body">
               <p class="meta">${formatDate(post.date)}</p>
               <h2>${escapeHtml(post.title)}</h2>
