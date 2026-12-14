@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bahy's Blog</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="index.html">Bahy's Blog</a>
+      <nav>
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>Latest Posts</h1>
+    <p class="lead">Thoughts on code, security, and side projects.</p>
+    <div id="post-list" class="post-list"></div>
+  </main>
+
+  <footer class="site-footer">
+    &copy; <span id="year"></span> Bahy. Built with GitHub Pages.
+  </footer>
+
+  <script src="assets/posts.js"></script>
+  <script src="assets/site.js"></script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const list = document.getElementById("post-list");
+    const sorted = [...posts].sort((a, b) => b.date.localeCompare(a.date));
+
+    if (sorted.length === 0) {
+      list.innerHTML = "<p class=\"lead\">No posts yet. Check back soon!</p>";
+    } else {
+      list.innerHTML = sorted
+        .map(
+          (post) => `
+          <a class="post-card" href="post.html?post=${encodeURIComponent(post.slug)}">
+            <p class="meta">${formatDate(post.date)}</p>
+            <h2>${escapeHtml(post.title)}</h2>
+            <p class="excerpt">${escapeHtml(post.excerpt)}</p>
+          </a>`
+        )
+        .join("");
+    }
+  </script>
+</body>
+</html>

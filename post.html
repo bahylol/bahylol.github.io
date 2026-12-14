@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Post — Bahy's Blog</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="index.html">Bahy's Blog</a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div id="post"></div>
+  </main>
+
+  <footer class="site-footer">
+    &copy; <span id="year"></span> Bahy. Built with GitHub Pages.
+  </footer>
+
+  <script src="assets/posts.js"></script>
+  <script src="assets/site.js"></script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const params = new URLSearchParams(window.location.search);
+    const slug = params.get("post");
+    const post = slug ? posts.find((p) => p.slug === slug) : posts[0];
+    const container = document.getElementById("post");
+
+    function renderBlock(block) {
+      if (block.type === "p") {
+        return `<p>${escapeHtml(block.text)}</p>`;
+      }
+      if (block.type === "h2") {
+        return `<h2>${escapeHtml(block.text)}</h2>`;
+      }
+      if (block.type === "ul") {
+        return `<ul>${block.items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`;
+      }
+      if (block.type === "pre") {
+        return `<pre><code>${escapeHtml(block.code)}</code></pre>`;
+      }
+      return "";
+    }
+
+    if (!post) {
+      document.title = "Post Not Found — Bahy's Blog";
+      container.innerHTML = `
+        <div class="not-found">
+          <h1>Post Not Found</h1>
+          <p class="lead">The post you're looking for doesn't exist.</p>
+          <a href="index.html">Back to all posts</a>
+        </div>`;
+    } else {
+      document.title = `${post.title} — Bahy's Blog`;
+      container.innerHTML = `
+        <article>
+          <h1>${escapeHtml(post.title)}</h1>
+          <p class="post-meta">${formatDate(post.date)}</p>
+          <div class="content">${post.content.map(renderBlock).join("")}</div>
+          <a class="back-link" href="index.html">&larr; Back to all posts</a>
+        </article>`;
+    }
+  </script>
+</body>
+</html>

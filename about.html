@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Me — Bahy's Blog</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="index.html">Bahy's Blog</a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html" aria-current="page">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>About Me</h1>
+    <p class="lead">This is dummy placeholder content for the About page.</p>
+
+    <p>
+      Hi! I'm Bahy, a developer and security enthusiast. I built this blog to share
+      what I'm learning, working on, and thinking about.
+    </p>
+
+    <h2>What I write about</h2>
+    <ul class="about-list">
+      <li>Software development and engineering practices</li>
+      <li>Web and application security</li>
+      <li>Side projects and experiments</li>
+      <li>Notes from things I learn</li>
+    </ul>
+
+    <h2>Get in touch</h2>
+    <p>
+      You can find me on <a href="https://github.com/bahylol" target="_blank" rel="noopener">GitHub</a>.
+      Feel free to reach out if you want to chat or collaborate.
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    &copy; <span id="year"></span> Bahy. Built with GitHub Pages.
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
