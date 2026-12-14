@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 — command not found</title>
+  <link rel="stylesheet" href="assets/style.css?v=5">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="index.html">Bahy's Blog</a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <p class="post-meta">[error 404]</p>
+    <h1>Command Not Found</h1>
+    <p class="lead">The path you requested does not exist on this server.</p>
+
+    <div class="term-output" role="log" aria-label="Terminal error output">
+      <div class="cmd">cat <span id="missing-path">/requested-page</span></div>
+      <div class="err" id="error-line">bash: cat: /requested-page: No such file or directory</div>
+      <div class="hint">exit status 1 &middot; nothing was modified</div>
+    </div>
+
+    <p class="post-meta">[ maybe you meant ]</p>
+    <ul class="term-suggestions">
+      <li><a href="index.html">home</a> &mdash; browse all posts</li>
+      <li><a href="about.html">about</a> &mdash; who runs this place</li>
+      <li><a href="post.html?post=hello-world">hello-world</a> &mdash; start with the first post</li>
+    </ul>
+
+    <a class="back-link" href="index.html">&larr; Back to all posts</a>
+  </main>
+
+  <footer class="site-footer">
+    &copy; <span id="year"></span> Bahy. Built with GitHub Pages.
+  </footer>
+
+  <script src="assets/site.js?v=5"></script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const path = window.location.pathname;
+    document.getElementById("missing-path").textContent = path;
+    document.getElementById("error-line").textContent =
+      "bash: cat: " + path + ": No such file or directory";
+  </script>
+</body>
+</html>
