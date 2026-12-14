@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bahy's Blog</title>
-  <link rel="stylesheet" href="assets/style.css?v=5">
+  <link rel="stylesheet" href="assets/style.css?v=6">
 </head>
 <body>
   <header class="site-header">
@@ -27,8 +27,8 @@
     &copy; <span id="year"></span> Bahy. Built with GitHub Pages.
   </footer>
 
-  <script src="assets/posts.js?v=5"></script>
-  <script src="assets/site.js?v=5"></script>
+  <script src="assets/posts.js?v=6"></script>
+  <script src="assets/site.js?v=6"></script>
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
 
@@ -42,9 +42,12 @@
         .map(
           (post) => `
           <a class="post-card" href="post.html?post=${encodeURIComponent(post.slug)}">
-            <p class="meta">${formatDate(post.date)}</p>
-            <h2>${escapeHtml(post.title)}</h2>
-            <p class="excerpt">${escapeHtml(post.excerpt)}</p>
+            <img class="post-cover" src="${escapeHtml(post.cover || "assets/covers/hello-world.svg")}" alt="" loading="lazy">
+            <div class="post-card-body">
+              <p class="meta">${formatDate(post.date)}</p>
+              <h2>${escapeHtml(post.title)}</h2>
+              <p class="excerpt">${escapeHtml(post.excerpt)}</p>
+            </div>
           </a>`
         )
         .join("");

@@ -2,6 +2,7 @@
 const posts = [
   {
     slug: "hello-world",
+    cover: "assets/covers/hello-world.svg",
     title: "Hello, World!",
     date: "2026-12-10",
     excerpt: "The very first post on my new blog. A short introduction to what this place is all about.",
@@ -15,6 +16,7 @@ const posts = [
   },
   {
     slug: "building-this-blog",
+    cover: "assets/covers/building-this-blog.svg",
     title: "Building This Blog with GitHub Pages",
     date: "2026-12-12",
     excerpt: "How this site is put together: plain HTML, CSS, and a little JavaScript, hosted for free on GitHub Pages.",
@@ -28,6 +30,7 @@ const posts = [
   },
   {
     slug: "a-little-about-me",
+    cover: "assets/covers/a-little-about-me.svg",
     title: "A Little About Me",
     date: "2026-12-14",
     excerpt: "A quick introduction to who I am and the kinds of things I like to work on.",
