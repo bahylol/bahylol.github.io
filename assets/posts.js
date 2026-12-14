@@ -120,8 +120,7 @@ const posts = [
       {
         type: "image",
         src: "assets/images/htb-coae-result.webp",
-        alt: "HTB Certified Offensive AI Expert certificate awarded to Bahy Salama, dated 22 Jul 2026",
-        caption: "HTB Certified Offensive AI Expert — Bahy Salama, 22 Jul 2026"
+        alt: "HTB Certified Offensive AI Expert certificate awarded to Bahy Salama, dated 22 Jul 2026"
       }
     ]
   }

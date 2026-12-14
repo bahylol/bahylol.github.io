@@ -27,14 +27,3 @@ function renderInline(text) {
       '<a href="$2" target="_blank" rel="noopener">$1</a>'
     );
 }
-
-function postStats(post) {
-  const words = post.content
-    .map((block) => block.text || block.code || (block.items || []).join(" "))
-    .join(" ")
-    .trim()
-    .split(/\s+/)
-    .filter(Boolean).length;
-  const minutes = Math.max(1, Math.round(words / 200));
-  return { words, minutes };
-}

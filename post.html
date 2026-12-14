@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Post — Bahy's Blog</title>
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-  <link rel="stylesheet" href="assets/style.css?v=14">
+  <link rel="stylesheet" href="assets/style.css?v=15">
 </head>
 <body>
   <div class="read-progress" aria-hidden="true"><div class="fill" id="read-fill"></div></div>
@@ -28,8 +28,8 @@
     &copy; <span id="year"></span> Bahy.
   </footer>
 
-  <script src="assets/posts.js?v=14"></script>
-  <script src="assets/site.js?v=14"></script>
+  <script src="assets/posts.js?v=15"></script>
+  <script src="assets/site.js?v=15"></script>
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
 
@@ -67,12 +67,11 @@
           <a href="index.html">Back to all posts</a>
         </div>`;
     } else {
-      const stats = postStats(post);
       document.title = `${post.title} — Bahy's Blog`;
       container.innerHTML = `
         <article>
           <h1>${escapeHtml(post.title)}</h1>
-          <p class="post-meta">${formatDate(post.date)} &middot; ${stats.words} words &middot; ${stats.minutes} min read</p>
+          <p class="post-meta">${formatDate(post.date)}</p>
           <div class="content">${post.content.map(renderBlock).join("")}</div>
           <a class="back-link" href="index.html">&larr; Back to all posts</a>
         </article>`;
