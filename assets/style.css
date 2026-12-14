@@ -583,3 +583,26 @@ article .content pre::before {
   content: "-> ";
   color: var(--accent-dim);
 }
+
+
+/* Inline images inside posts */
+article .content .post-figure {
+  margin: 2rem 0 0.5rem;
+}
+
+article .content .post-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+article .content .post-figure figcaption {
+  margin-top: 0.6rem;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  color: var(--muted);
+  text-align: center;
+}
