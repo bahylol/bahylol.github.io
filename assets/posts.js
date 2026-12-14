@@ -4,7 +4,7 @@ const posts = [
     slug: "htb-coae-review",
     cover: "assets/covers/htb-coae.svg",
     title: "Certified Offensive AI Expert (HTB COAE) - Review",
-    date: "2026-12-14",
+    date: "2026-07-22",
     excerpt: "A full review of Hack The Box's Certified Offensive AI Expert (COAE): the 12-module AI Red Teamer Job Path, the 7-day practical exam, free labs, and study tips.",
     content: [
       { type: "h2", text: "Overview" },
