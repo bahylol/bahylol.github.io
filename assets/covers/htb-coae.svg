@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a1410"/>
+      <stop offset="50%" stop-color="#113324"/>
+      <stop offset="100%" stop-color="#09110d"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.7" cy="0.35" r="0.6">
+      <stop offset="0%" stop-color="#5fe39a" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#5fe39a" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#5fe39a" stroke-opacity="0.08" stroke-width="1"/>
+    </pattern>
+    <filter id="nodeglow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="1200" height="600" fill="url(#bg)"/>
+  <rect width="1200" height="600" fill="url(#grid)"/>
+  <rect width="1200" height="600" fill="url(#glow)"/>
+
+  <!-- Neural network graph -->
+  <g stroke="#5fe39a" stroke-opacity="0.35" stroke-width="2" fill="none">
+    <path d="M470 150 L650 110 M470 150 L650 230 M470 230 L650 110 M470 230 L650 230 M470 230 L650 350 M470 310 L650 230 M470 310 L650 350 M470 310 L650 470 M470 390 L650 350 M470 390 L650 470"/>
+    <path d="M650 110 L860 170 M650 110 L860 280 M650 230 L860 170 M650 230 L860 280 M650 230 L860 390 M650 350 L860 280 M650 350 L860 390 M650 350 L860 490 M650 470 L860 390 M650 470 L860 490"/>
+  </g>
+
+  <g filter="url(#nodeglow)">
+    <g fill="#5fe39a">
+      <circle cx="470" cy="150" r="10"/>
+      <circle cx="470" cy="230" r="10"/>
+      <circle cx="470" cy="310" r="10"/>
+      <circle cx="470" cy="390" r="10"/>
+      <circle cx="650" cy="110" r="11"/>
+      <circle cx="650" cy="230" r="11"/>
+      <circle cx="650" cy="350" r="11"/>
+      <circle cx="650" cy="470" r="11"/>
+      <circle cx="860" cy="170" r="10"/>
+      <circle cx="860" cy="280" r="10"/>
+      <circle cx="860" cy="390" r="10"/>
+      <circle cx="860" cy="490" r="10"/>
+    </g>
+    <g fill="#0e2419" stroke="#5fe39a" stroke-width="2">
+      <circle cx="650" cy="230" r="22"/>
+      <circle cx="860" cy="280" r="22"/>
+    </g>
+    <g fill="#5fe39a">
+      <circle cx="650" cy="230" r="5"/>
+      <circle cx="860" cy="280" r="5"/>
+    </g>
+  </g>
+
+  <!-- Terminal card -->
+  <g transform="translate(80 120)">
+    <rect x="0" y="0" width="300" height="210" rx="14" fill="#0d1a15" stroke="#2c4a3c" stroke-width="2"/>
+    <rect x="0" y="0" width="300" height="36" rx="14" fill="#13251d"/>
+    <circle cx="24" cy="18" r="5" fill="#5fe39a"/>
+    <circle cx="42" cy="18" r="5" fill="#3a9c6c"/>
+    <circle cx="60" cy="18" r="5" fill="#274838"/>
+    <g font-family="monospace" font-size="17" fill="#9fe8c0">
+      <text x="22" y="76" fill="#5fe39a">$ whoami</text>
+      <text x="22" y="106" fill="#d7efe1">red_team_ai</text>
+      <text x="22" y="146" fill="#5fe39a">$ unlock flag</text>
+      <text x="22" y="176" fill="#d7efe1">[ ACCESS GRANTED ]</text>
+    </g>
+  </g>
+
+  <!-- Adversarial perturbation motif -->
+  <g opacity="0.55">
+    <rect x="980" y="410" width="12" height="12" fill="#5fe39a"/>
+    <rect x="1010" y="430" width="12" height="12" fill="#5fe39a" opacity="0.7"/>
+    <rect x="1040" y="400" width="12" height="12" fill="#5fe39a" opacity="0.45"/>
+    <rect x="1070" y="440" width="12" height="12" fill="#5fe39a" opacity="0.3"/>
+    <rect x="980" y="470" width="12" height="12" fill="#5fe39a" opacity="0.25"/>
+  </g>
+</svg>

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Post — Bahy's Blog</title>
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-  <link rel="stylesheet" href="assets/style.css?v=8">
+  <link rel="stylesheet" href="assets/style.css?v=9">
 </head>
 <body>
   <div class="read-progress" aria-hidden="true"><div class="fill" id="read-fill"></div></div>
@@ -28,8 +28,8 @@
     &copy; <span id="year"></span> Bahy.
   </footer>
 
-  <script src="assets/posts.js?v=8"></script>
-  <script src="assets/site.js?v=8"></script>
+  <script src="assets/posts.js?v=9"></script>
+  <script src="assets/site.js?v=9"></script>
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
 
@@ -40,13 +40,13 @@
 
     function renderBlock(block) {
       if (block.type === "p") {
-        return `<p>${escapeHtml(block.text)}</p>`;
+        return `<p>${renderInline(block.text)}</p>`;
       }
       if (block.type === "h2") {
-        return `<h2>${escapeHtml(block.text)}</h2>`;
+        return `<h2>${renderInline(block.text)}</h2>`;
       }
       if (block.type === "ul") {
-        return `<ul>${block.items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`;
+        return `<ul>${block.items.map((item) => `<li>${renderInline(item)}</li>`).join("")}</ul>`;
       }
       if (block.type === "pre") {
         return `<pre><code>${escapeHtml(block.code)}</code></pre>`;
