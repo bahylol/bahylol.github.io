@@ -42,15 +42,25 @@ function postStats(post) {
 // Floating AI bot + secret unlock chat game
 (function () {
   const MEME_SRC = "assets/secret-meme.svg";
-  const CONNECT_URL = "https://github.com/bahylol";
+  const SECRET_PAGE = "secret.html";
   const STORAGE_KEY = "bahy-secret-unlocked";
+  // Update these with your real contact details whenever you like.
+  const CONTACT = {
+    email: "bahylol@users.noreply.github.com",
+    github: "https://github.com/bahylol",
+    linkedin: "https://www.linkedin.com/in/bahylol"
+  };
+  const MAILTO = "mailto:" + CONTACT.email +
+    "?subject=" + encodeURIComponent("Let's save your team time") +
+    "&body=" + encodeURIComponent("Hey Bahy, I wasted my time on your bot and now I'd like to save my team time.");
 
   const state = {
     open: false,
     started: false,
     unlocked: false,
     busy: false,
-    step: 1
+    step: 1,
+    startedAt: 0
   };
 
   const RIDDLES = {
@@ -201,8 +211,46 @@ function postStats(post) {
         <p class="caption">
           i had too much tokens so i decided to waste ur time.<br>
           lets connect so i can save u time in your team.<br>
-          <a href="${CONNECT_URL}" target="_blank" rel="noopener">-&gt; github.com/bahylol</a>
+          <a href="${SECRET_PAGE}">-&gt; open /secret</a>
         </p>`;
+      log.appendChild(el);
+      scrollLog();
+    }
+
+    function addReceiptMessage() {
+      const elapsedSec = Math.max(1, Math.round((Date.now() - (state.startedAt || Date.now())) / 1000));
+      const mins = Math.floor(elapsedSec / 60);
+      const secs = elapsedSec % 60;
+      const timeStr = mins > 0 ? `${mins}m ${secs}s` : `${secs}s`;
+      const usedCommands = state.usedHint ? "yes (no refunds)" : "no";
+      const el = document.createElement("div");
+      el.className = "ai-msg bot receipt";
+      el.innerHTML = `
+        <span class="who">invoice #0x7F3A</span>
+        <div class="receipt-row"><span>tokens wasted</span><span>1,337,420</span></div>
+        <div class="receipt-row"><span>time wasted</span><span>${timeStr}</span></div>
+        <div class="receipt-row"><span>hints used</span><span>${usedCommands}</span></div>
+        <div class="receipt-row total"><span>invoice total</span><span>$0.00</span></div>
+        <div class="receipt-note">you're welcome.</div>`;
+      log.appendChild(el);
+      scrollLog();
+    }
+
+    function addContactMessage() {
+      const el = document.createElement("div");
+      el.className = "ai-msg bot contact";
+      el.innerHTML = `
+        <span class="who">contact card unlocked</span>
+        <p class="contact-lede">lets connect so i can save u time in your team:</p>
+        <div class="contact-links">
+          <a href="${MAILTO}">[email] ${escapeHtml(CONTACT.email)}</a>
+          <a href="${CONTACT.github}" target="_blank" rel="noopener">[github] github.com/bahylol</a>
+          <a href="${CONTACT.linkedin}" target="_blank" rel="noopener">[linkedin] /in/bahylol</a>
+        </div>
+        <div class="contact-links">
+          <a class="contact-cta" href="${MAILTO}">-&gt; email me and save your team time</a>
+          <a class="contact-cta" href="${SECRET_PAGE}">-&gt; open hidden /secret page</a>
+        </div>`;
       log.appendChild(el);
       scrollLog();
     }
@@ -210,6 +258,8 @@ function postStats(post) {
     function startGame() {
       state.step = 1;
       state.busy = false;
+      state.usedHint = false;
+      state.startedAt = Date.now();
       log.innerHTML = "";
       addBotTyped("hello. i'm gate_bot, keeper of the hidden /secret directory.", 300).then(() => {
         setTimeout(() => {
@@ -231,7 +281,9 @@ function postStats(post) {
       addBotTyped("ACCESS GRANTED. unlocking /secret/payload...", 500).then(() => {
         setTimeout(() => {
           addSecretMessage();
-          addBotMessage("you made it. if that made you smile, lets connect — i promise to actually save your team time. (type 'reset' to play again)");
+          addReceiptMessage();
+          addContactMessage();
+          addBotMessage("you made it. the full hidden page is at /secret. type 'reset' to replay.");
           input.disabled = false;
           input.focus();
         }, 350);
@@ -242,6 +294,7 @@ function postStats(post) {
       log.innerHTML = "";
       addBotMessage("welcome back. you already cracked the vault.");
       addSecretMessage();
+      addContactMessage();
       addBotMessage("want to replay the game? type 'reset'.");
       input.disabled = false;
       input.focus();
@@ -289,6 +342,7 @@ function postStats(post) {
       }
 
       if (cmd === "hint") {
+        state.usedHint = true;
         await addBotTyped(RIDDLES[state.step].hint, 250);
         return;
       }

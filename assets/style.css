@@ -930,3 +930,153 @@ article .content pre::before {
     display: none;
   }
 }
+
+/* Invoice receipt (chat + secret page) */
+.receipt {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.ai-msg.bot.receipt {
+  align-self: stretch;
+  max-width: 100%;
+  background: #0b120f;
+  border: 1px dashed var(--border-strong);
+}
+
+.receipt .who {
+  display: block;
+  font-size: 0.66rem;
+  color: var(--accent);
+  letter-spacing: 0.03em;
+  margin-bottom: 0.35rem;
+}
+
+.receipt-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.12rem 0;
+  border-bottom: 1px dotted rgba(95, 227, 154, 0.12);
+}
+
+.receipt-row span:last-child {
+  color: var(--text-strong);
+}
+
+.receipt-row.total {
+  margin-top: 0.3rem;
+  padding-top: 0.35rem;
+  border-top: 1px solid var(--border-strong);
+  border-bottom: none;
+  color: var(--accent);
+}
+
+.receipt-row.total span:last-child {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.receipt-note {
+  margin-top: 0.3rem;
+  color: var(--muted);
+  font-size: 0.68rem;
+}
+
+/* Contact card (chat + secret page) */
+.ai-msg.bot.contact {
+  align-self: stretch;
+  max-width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--accent-dim);
+  font-family: var(--mono);
+  font-size: 0.74rem;
+}
+
+.contact .contact-lede {
+  margin: 0 0 0.5rem;
+  color: var(--text);
+  font-size: 0.74rem;
+}
+
+.contact-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.contact-links:last-child {
+  margin-bottom: 0;
+  padding-top: 0.45rem;
+  border-top: 1px dashed var(--border);
+}
+
+.contact-links a {
+  color: var(--accent);
+  word-break: break-word;
+}
+
+.contact-links a:hover {
+  color: var(--text-strong);
+}
+
+.contact-links .contact-cta {
+  color: var(--text-strong);
+  font-weight: 600;
+}
+
+.contact-links .contact-cta:hover {
+  color: var(--accent);
+}
+
+/* Hidden /secret page */
+.secret-hero {
+  margin-bottom: 1.5rem;
+}
+
+.secret-meme {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  margin: 0 0 1.5rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+.secret-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.secret-panel h2 {
+  margin-bottom: 0.75rem;
+  font-size: 0.95rem;
+}
+
+.secret-panel .contact {
+  background: transparent;
+  border: none;
+  padding: 0;
+  max-width: none;
+}
+
+.secret-panel .ai-msg.bot.contact {
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.secret-panel .receipt {
+  font-size: 0.82rem;
+}
+
+.secret-panel .receipt-row {
+  padding: 0.35rem 0;
+}
