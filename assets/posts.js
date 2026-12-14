@@ -21,7 +21,7 @@ const posts = [
     content: [
       { type: "p", text: "This blog is intentionally simple. There is no build step and no framework, just a few static files served by GitHub Pages." },
       { type: "h2", text: "The stack" },
-      { type: "ul", items: ["HTML for structure", "CSS for styling (with automatic dark mode)", "A small JavaScript file holding the posts"] },
+      { type: "ul", items: ["HTML for structure", "CSS for a dark, eye-friendly theme", "A small JavaScript file holding the posts"] },
       { type: "p", text: "To add a new post, append an entry to the posts array in assets/posts.js and it will show up on the homepage." },
       { type: "pre", code: "{\n  slug: \"my-new-post\",\n  title: \"My New Post\",\n  date: \"2026-12-14\",\n  excerpt: \"A short summary.\",\n  content: [{ type: \"p\", text: \"Hello!\" }]\n}" }
     ]
