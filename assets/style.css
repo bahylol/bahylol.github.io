@@ -240,12 +240,19 @@ p {
 /* Small monospace label above the section like a terminal prompt */
 main > h1::before,
 .home-main > h1::before {
-  content: "$ cat ";
   font-family: var(--mono);
   font-weight: 400;
   color: var(--accent);
   font-size: 0.78em;
   text-shadow: 0 0 8px var(--accent-glow);
+}
+
+main > h1::before {
+  content: "$ cat ";
+}
+
+.home-main > h1::before {
+  content: "$ ls ";
 }
 
 .post-list {
