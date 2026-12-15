@@ -482,3 +482,58 @@ function renderInline(text) {
     open(img);
   });
 })();
+
+// Zen mode toggle for blog posts: hides the table of contents and navbar.
+(function () {
+  const KEY = "bahy-zen";
+
+  function initZen() {
+    const toc = document.querySelector(".toc");
+    if (!toc || document.getElementById("zen-toggle")) return;
+
+    const btn = document.createElement("button");
+    btn.className = "zen-toggle";
+    btn.id = "zen-toggle";
+    btn.type = "button";
+    btn.setAttribute("aria-pressed", "false");
+    btn.textContent = "[ zen ]";
+    document.body.appendChild(btn);
+
+    function setZen(on) {
+      document.body.classList.toggle("zen-mode", on);
+      btn.textContent = on ? "[ exit zen ]" : "[ zen ]";
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      try {
+        if (on) localStorage.setItem(KEY, "1");
+        else localStorage.removeItem(KEY);
+      } catch (e) {
+        /* ignore */
+      }
+    }
+
+    let initial = false;
+    try {
+      initial = localStorage.getItem(KEY) === "1";
+    } catch (e) {
+      /* ignore */
+    }
+    if (initial) setZen(true);
+
+    btn.addEventListener("click", () => {
+      setZen(!document.body.classList.contains("zen-mode"));
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key.toLowerCase() !== "z" || e.ctrlKey || e.metaKey || e.altKey) return;
+      const target = e.target;
+      if (target && target.matches && target.matches("input, textarea, select, [contenteditable]")) return;
+      setZen(!document.body.classList.contains("zen-mode"));
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initZen);
+  } else {
+    initZen();
+  }
+})();

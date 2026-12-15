@@ -1045,3 +1045,146 @@ body.lightbox-open {
     transition: none;
   }
 }
+
+
+/* Post table of contents layout */
+main.has-toc {
+  max-width: 1040px;
+}
+
+.post-layout {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 2.75rem;
+  align-items: start;
+}
+
+.toc {
+  position: sticky;
+  top: 5.5rem;
+  border-left: 1px solid var(--border);
+  padding-left: 1rem;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.toc-title {
+  color: var(--accent-dim);
+  font-size: 0.7rem;
+  letter-spacing: 0.03em;
+  margin: 0 0 0.7rem;
+}
+
+.toc ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: toc;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.toc li {
+  counter-increment: toc;
+}
+
+.toc a {
+  display: flex;
+  gap: 0.45rem;
+  color: var(--muted);
+  transition: color 0.15s ease;
+}
+
+.toc a::before {
+  content: counter(toc, decimal-leading-zero);
+  color: var(--accent-dim);
+  font-size: 0.68rem;
+  padding-top: 0.1rem;
+  flex: none;
+}
+
+.toc a:hover,
+.toc a.active {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.toc a.active {
+  text-shadow: 0 0 8px var(--accent-glow);
+}
+
+article .content h2 {
+  scroll-margin-top: 5.5rem;
+}
+
+/* Zen mode toggle + state */
+.zen-toggle {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 90;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  padding: 0.45rem 0.65rem;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  transition: color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.zen-toggle:hover,
+.zen-toggle:focus-visible {
+  color: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 16px var(--accent-glow);
+  outline: none;
+}
+
+body.zen-mode .zen-toggle {
+  color: var(--accent);
+  border-color: var(--accent-dim);
+}
+
+body.zen-mode .site-header,
+body.zen-mode .toc {
+  display: none;
+}
+
+body.zen-mode .post-layout {
+  display: block;
+}
+
+body.zen-mode main.has-toc {
+  max-width: var(--max-width);
+  padding-top: 3.25rem;
+}
+
+@media (max-width: 880px) {
+  .post-layout {
+    display: block;
+  }
+
+  .toc {
+    position: static;
+    margin-bottom: 1.75rem;
+    border-left: none;
+    border-bottom: 1px dashed var(--border);
+    padding: 0 0 1rem;
+  }
+
+  .toc ol {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.35rem 0.9rem;
+  }
+}
+
+@media print {
+  .zen-toggle,
+  .toc {
+    display: none;
+  }
+}

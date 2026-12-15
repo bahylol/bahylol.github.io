@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Post — Bahy's Blog</title>
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-  <link rel="stylesheet" href="assets/style.css?v=23">
+  <link rel="stylesheet" href="assets/style.css?v=24">
 </head>
 <body>
   <div class="read-progress" aria-hidden="true"><div class="fill" id="read-fill"></div></div>
@@ -28,8 +28,8 @@
     &copy; <span id="year"></span> Bahy.
   </footer>
 
-  <script src="assets/posts.js?v=23"></script>
-  <script src="assets/site.js?v=23"></script>
+  <script src="assets/posts.js?v=24"></script>
+  <script src="assets/site.js?v=24"></script>
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
 
@@ -38,12 +38,32 @@
     const post = slug ? posts.find((p) => p.slug === slug) : posts[0];
     const container = document.getElementById("post");
 
+    const headings = [];
+    const usedIds = {};
+
+    function slugify(text) {
+      const base = String(text)
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "") || "section";
+      let id = base;
+      let n = 2;
+      while (usedIds[id]) {
+        id = base + "-" + n;
+        n++;
+      }
+      usedIds[id] = true;
+      return id;
+    }
+
     function renderBlock(block) {
       if (block.type === "p") {
         return `<p>${renderInline(block.text)}</p>`;
       }
       if (block.type === "h2") {
-        return `<h2>${renderInline(block.text)}</h2>`;
+        const id = slugify(block.text);
+        headings.push({ id, text: block.text });
+        return `<h2 id="${id}">${renderInline(block.text)}</h2>`;
       }
       if (block.type === "ul") {
         return `<ul>${block.items.map((item) => `<li>${renderInline(item)}</li>`).join("")}</ul>`;
@@ -69,13 +89,37 @@
     } else {
       const stats = postStats(post);
       document.title = `${post.title} — Bahy's Blog`;
+      const contentHtml = post.content.map(renderBlock).join("");
+      const tocHtml = headings.length
+        ? `<aside class="toc" id="toc" aria-label="Table of contents">
+             <p class="toc-title">// contents</p>
+             <ol>${headings.map((h) => `<li><a href="#${h.id}">${escapeHtml(h.text)}</a></li>`).join("")}</ol>
+           </aside>`
+        : "";
       container.innerHTML = `
-        <article>
-          <h1>${escapeHtml(post.title)}</h1>
-          <p class="post-meta">${formatDate(post.date)} &middot; ${stats.words} words &middot; ${stats.minutes} min read</p>
-          <div class="content">${post.content.map(renderBlock).join("")}</div>
-          <a class="back-link" href="index.html">&larr; Back to all posts</a>
-        </article>`;
+        <div class="post-layout">
+          ${tocHtml}
+          <article>
+            <h1>${escapeHtml(post.title)}</h1>
+            <p class="post-meta">${formatDate(post.date)} &middot; ${stats.words} words &middot; ${stats.minutes} min read</p>
+            <div class="content">${contentHtml}</div>
+            <a class="back-link" href="index.html">&larr; Back to all posts</a>
+          </article>
+        </div>`;
+      if (headings.length) {
+        document.querySelector("main").classList.add("has-toc");
+        const tocLinks = [...document.querySelectorAll(".toc a")];
+        const sectionEls = headings.map((h) => document.getElementById(h.id));
+        function updateActiveToc() {
+          let activeIdx = -1;
+          for (let i = 0; i < sectionEls.length; i++) {
+            if (sectionEls[i] && sectionEls[i].getBoundingClientRect().top <= 140) activeIdx = i;
+          }
+          tocLinks.forEach((a, i) => a.classList.toggle("active", i === activeIdx));
+        }
+        window.addEventListener("scroll", updateActiveToc, { passive: true });
+        updateActiveToc();
+      }
     }
 
     // Reading progress bar
