@@ -43,8 +43,8 @@ function renderInline(text) {
 (function () {
   const ABOUT = {
     name: "Bahy",
-    role: "developer & security enthusiast",
-    bio: "Hi! I'm Bahy, a developer and security enthusiast. I built this blog to share what I'm learning, working on, and thinking about.",
+    role: "Red Teamer, CTI Analyst, Bug Hunter, And CTF Player",
+    bio: "Hello! I am Bahy, a Red Teamer specializing in web, mobile, network, and AI penetration testing, as well as phishing simulations. Also, I am a CTI enthusiast skilled in OSINT investigations, dark web monitoring, TTPs tracking, and full threat intelligence lifecycle management, with a decent background in Agentic AI workflows, cloud computing, and software engineering, enabling me to conduct threat research and analyze adversaries' methodologies.",
     topics: [
       "Offensive agentic workflows and harness development",
       "AI security",
