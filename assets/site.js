@@ -154,7 +154,7 @@ function renderInline(text) {
           <p class="term-name">${escapeHtml(ABOUT.name)}</p>
           <p class="term-role">${escapeHtml(ABOUT.role)}</p>
           <p>${escapeHtml(ABOUT.bio)}</p>
-          <p class="term-label">what i write about:</p>
+          <p class="term-label">currently interested in / working on:</p>
           <ul class="term-list">${topics}</ul>
           <p class="term-line-links">
             <a href="about.html">-&gt; open full about page</a>
