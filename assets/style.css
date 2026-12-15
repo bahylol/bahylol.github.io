@@ -1524,7 +1524,7 @@ main.has-side {
 
 .cert-path {
   position: relative;
-  height: 330px;
+  height: 400px;
   min-width: 620px;
   max-width: 720px;
   margin: 0 auto;
@@ -1569,13 +1569,13 @@ main.has-side {
   cursor: default;
 }
 
-.cert-item:nth-child(1) { left: 12.5%; top: 44px; }
-.cert-item:nth-child(2) { left: 37.5%; top: 44px; }
-.cert-item:nth-child(3) { left: 62.5%; top: 44px; }
-.cert-item:nth-child(4) { left: 87.5%; top: 44px; }
-.cert-item:nth-child(5) { left: 80%; top: 210px; }
-.cert-item:nth-child(6) { left: 50%; top: 210px; }
-.cert-item:nth-child(7) { left: 20%; top: 210px; }
+.cert-item:nth-child(1) { left: 12.5%; top: 88px; }
+.cert-item:nth-child(2) { left: 37.5%; top: 88px; }
+.cert-item:nth-child(3) { left: 62.5%; top: 88px; }
+.cert-item:nth-child(4) { left: 87.5%; top: 88px; }
+.cert-item:nth-child(5) { left: 80%; top: 274px; }
+.cert-item:nth-child(6) { left: 50%; top: 274px; }
+.cert-item:nth-child(7) { left: 20%; top: 274px; }
 
 .cert-badge {
   position: relative;
