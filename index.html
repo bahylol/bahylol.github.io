@@ -20,6 +20,11 @@
 
   <main class="has-side">
     <div class="home-layout">
+      <aside class="home-archive" aria-label="Archive timeline">
+        <p class="archive-title">// archive</p>
+        <ol class="archive-list" id="archive-list"></ol>
+      </aside>
+
       <div class="home-main">
         <h1>Latest Posts</h1>
         <p class="lead">Built with vibes, wrote from caffeine and late nights.</p>
@@ -34,32 +39,6 @@
             <div><dt>words</dt><dd id="stat-words">&mdash;</dd></div>
             <div><dt>last update</dt><dd id="stat-updated">&mdash;</dd></div>
           </dl>
-        </section>
-
-        <section class="side-card">
-          <p class="side-title">// topics i write about</p>
-          <ul class="side-topics">
-            <li>
-              <span class="topic-tag">[sec]</span>
-              <strong>Web &amp; AI security</strong>
-              <p>Offensive testing, LLM attacks, and certification writeups.</p>
-            </li>
-            <li>
-              <span class="topic-tag">[dev]</span>
-              <strong>Software development</strong>
-              <p>Engineering practices, code, and things I build.</p>
-            </li>
-            <li>
-              <span class="topic-tag">[labs]</span>
-              <strong>Side projects &amp; experiments</strong>
-              <p>Small tools, tinkering, and breaking stuff on purpose.</p>
-            </li>
-            <li>
-              <span class="topic-tag">[notes]</span>
-              <strong>Notes &amp; lessons</strong>
-              <p>What I learn along the way, written down so I remember.</p>
-            </li>
-          </ul>
         </section>
       </aside>
     </div>
@@ -81,6 +60,25 @@
     document.getElementById("stat-posts").textContent = sorted.length;
     document.getElementById("stat-words").textContent = totalWords.toLocaleString("en-US");
     document.getElementById("stat-updated").textContent = sorted.length ? formatDate(sorted[0].date) : "—";
+
+    function formatMonthDay(iso) {
+      return new Date(iso + "T00:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" });
+    }
+
+    const archiveList = document.getElementById("archive-list");
+    if (sorted.length === 0) {
+      archiveList.innerHTML = '<li class="archive-empty">no posts yet</li>';
+    } else {
+      let lastYear = "";
+      archiveList.innerHTML = sorted
+        .map((post) => {
+          const year = post.date.slice(0, 4);
+          const yearLabel = year !== lastYear ? `<li class="archive-year">${year}</li>` : "";
+          lastYear = year;
+          return `${yearLabel}<li class="archive-item"><a href="post.html?post=${encodeURIComponent(post.slug)}"><span class="archive-date">${formatMonthDay(post.date)}</span><span class="archive-post-title">${escapeHtml(post.title)}</span></a></li>`;
+        })
+        .join("");
+    }
 
     function renderPosts() {
       if (sorted.length === 0) {
