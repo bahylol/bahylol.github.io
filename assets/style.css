@@ -1538,6 +1538,10 @@ main.has-side {
   pointer-events: none;
 }
 
+.cert-snake-v {
+  display: none;
+}
+
 .cert-snake path {
   fill: none;
   stroke: var(--accent-dim);
@@ -1658,4 +1662,36 @@ main.has-side {
   .cert-tooltip {
     transition: none;
   }
+}
+
+
+/* Certifications snake path: vertical mobile layout */
+@media (max-width: 660px) {
+  .cert-scroll {
+    overflow: visible;
+    padding-bottom: 0;
+  }
+
+  .cert-path {
+    min-width: 0;
+    width: 100%;
+    max-width: none;
+    height: 1000px;
+  }
+
+  .cert-snake-h {
+    display: none;
+  }
+
+  .cert-snake-v {
+    display: block;
+  }
+
+  .cert-item:nth-child(1) { left: 26%; top: 86px; }
+  .cert-item:nth-child(2) { left: 74%; top: 216px; }
+  .cert-item:nth-child(3) { left: 26%; top: 346px; }
+  .cert-item:nth-child(4) { left: 74%; top: 476px; }
+  .cert-item:nth-child(5) { left: 26%; top: 606px; }
+  .cert-item:nth-child(6) { left: 74%; top: 736px; }
+  .cert-item:nth-child(7) { left: 26%; top: 866px; }
 }
