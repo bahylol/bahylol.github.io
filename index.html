@@ -21,26 +21,7 @@
   <main>
     <h1>Latest Posts</h1>
     <p class="lead">Built with vibes, wrote from caffeine and late nights.</p>
-    <div id="post-list" class="post-list" aria-busy="true">
-      <div class="post-card skeleton-card" aria-hidden="true">
-        <div class="skeleton-cover"></div>
-        <div class="post-card-body">
-          <div class="skeleton-line sk-meta"></div>
-          <div class="skeleton-line sk-title"></div>
-          <div class="skeleton-line sk-text"></div>
-          <div class="skeleton-line sk-text sk-short"></div>
-        </div>
-      </div>
-      <div class="post-card skeleton-card" aria-hidden="true">
-        <div class="skeleton-cover"></div>
-        <div class="post-card-body">
-          <div class="skeleton-line sk-meta"></div>
-          <div class="skeleton-line sk-title"></div>
-          <div class="skeleton-line sk-text"></div>
-          <div class="skeleton-line sk-text sk-short"></div>
-        </div>
-      </div>
-    </div>
+    <div id="post-list" class="post-list"></div>
   </main>
 
   <footer class="site-footer">
@@ -79,7 +60,7 @@
       list.setAttribute("aria-busy", "false");
     }
 
-    setTimeout(renderPosts, 350);
+    renderPosts();
   </script>
 </body>
 </html>
