@@ -118,6 +118,46 @@
       target.classList.add("post-highlight");
       setTimeout(() => target.classList.remove("post-highlight"), 1500);
     });
+
+    // Highlight the archive entry for the post card currently in focus while scrolling.
+    const archiveLinks = [...archiveList.querySelectorAll(".archive-item a")];
+
+    function updateArchiveOnScroll() {
+      const cards = [...document.querySelectorAll("#post-list .post-card")];
+      if (!cards.length || !archiveLinks.length) return;
+
+      let activeSlug = null;
+      for (const card of cards) {
+        if (card.getBoundingClientRect().top <= 180) {
+          activeSlug = card.id.replace(/^post-/, "");
+        } else {
+          break;
+        }
+      }
+
+      if (!activeSlug) {
+        let best = null;
+        let bestDist = Infinity;
+        const viewportCenter = window.innerHeight / 2;
+        for (const card of cards) {
+          const rect = card.getBoundingClientRect();
+          const dist = Math.abs((rect.top + rect.bottom) / 2 - viewportCenter);
+          if (dist < bestDist) {
+            bestDist = dist;
+            best = card;
+          }
+        }
+        if (best) activeSlug = best.id.replace(/^post-/, "");
+      }
+
+      archiveLinks.forEach((a) => {
+        a.classList.toggle("active", a.dataset.postSlug === activeSlug);
+      });
+    }
+
+    window.addEventListener("scroll", updateArchiveOnScroll, { passive: true });
+    window.addEventListener("resize", updateArchiveOnScroll);
+    updateArchiveOnScroll();
   </script>
 </body>
 </html>

@@ -1297,12 +1297,14 @@ main.has-side {
   border-radius: 50%;
   background: var(--bg);
   border: 1px solid var(--accent-dim);
-  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
-.archive-item:hover::before {
+.archive-item:hover::before,
+.archive-item:has(a.active)::before {
   background: var(--accent);
-  box-shadow: 0 0 8px var(--accent-glow);
+  border-color: var(--accent);
+  box-shadow: 0 0 10px var(--accent-glow);
 }
 
 .archive-item a {
@@ -1312,7 +1314,8 @@ main.has-side {
   line-height: 1.45;
 }
 
-.archive-item a:hover {
+.archive-item a:hover,
+.archive-item a.active {
   text-decoration: none;
   color: var(--accent);
 }
@@ -1320,15 +1323,25 @@ main.has-side {
 .archive-date {
   color: var(--accent-dim);
   font-size: 0.7rem;
+  transition: color 0.2s ease;
 }
 
 .archive-post-title {
   color: var(--text);
   font-size: 0.78rem;
-  transition: color 0.15s ease;
+  transition: color 0.2s ease, text-shadow 0.2s ease;
 }
 
-.archive-item a:hover .archive-post-title {
+.archive-item a:hover .archive-post-title,
+.archive-item a.active .archive-post-title {
+  color: var(--accent);
+}
+
+.archive-item a.active .archive-post-title {
+  text-shadow: 0 0 10px var(--accent-glow);
+}
+
+.archive-item a.active .archive-date {
   color: var(--accent);
 }
 
