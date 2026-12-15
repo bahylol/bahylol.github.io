@@ -1422,3 +1422,41 @@ main.has-side {
     scroll-behavior: auto;
   }
 }
+
+
+/* About page tagline hover swap */
+.about-tagline {
+  display: inline-grid;
+  cursor: default;
+  outline: none;
+}
+
+.about-tagline > span {
+  grid-area: 1 / 1;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.about-tagline .tagline-alt {
+  opacity: 0;
+  color: var(--accent);
+  transform: translateY(4px);
+  text-shadow: 0 0 14px var(--accent-glow);
+}
+
+.about-tagline:hover .tagline-main,
+.about-tagline:focus-visible .tagline-main {
+  opacity: 0;
+  transform: translateY(-4px);
+}
+
+.about-tagline:hover .tagline-alt,
+.about-tagline:focus-visible .tagline-alt {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-tagline > span {
+    transition: none;
+  }
+}
