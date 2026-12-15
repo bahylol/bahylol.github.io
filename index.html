@@ -18,10 +18,51 @@
     </div>
   </header>
 
-  <main>
-    <h1>Latest Posts</h1>
-    <p class="lead">Built with vibes, wrote from caffeine and late nights.</p>
-    <div id="post-list" class="post-list"></div>
+  <main class="has-side">
+    <div class="home-layout">
+      <div class="home-main">
+        <h1>Latest Posts</h1>
+        <p class="lead">Built with vibes, wrote from caffeine and late nights.</p>
+        <div id="post-list" class="post-list"></div>
+      </div>
+
+      <aside class="home-side" aria-label="Blog info">
+        <section class="side-card">
+          <p class="side-title">// stats</p>
+          <dl class="side-stats">
+            <div><dt>posts</dt><dd id="stat-posts">&mdash;</dd></div>
+            <div><dt>words</dt><dd id="stat-words">&mdash;</dd></div>
+            <div><dt>last update</dt><dd id="stat-updated">&mdash;</dd></div>
+          </dl>
+        </section>
+
+        <section class="side-card">
+          <p class="side-title">// topics i write about</p>
+          <ul class="side-topics">
+            <li>
+              <span class="topic-tag">[sec]</span>
+              <strong>Web &amp; AI security</strong>
+              <p>Offensive testing, LLM attacks, and certification writeups.</p>
+            </li>
+            <li>
+              <span class="topic-tag">[dev]</span>
+              <strong>Software development</strong>
+              <p>Engineering practices, code, and things I build.</p>
+            </li>
+            <li>
+              <span class="topic-tag">[labs]</span>
+              <strong>Side projects &amp; experiments</strong>
+              <p>Small tools, tinkering, and breaking stuff on purpose.</p>
+            </li>
+            <li>
+              <span class="topic-tag">[notes]</span>
+              <strong>Notes &amp; lessons</strong>
+              <p>What I learn along the way, written down so I remember.</p>
+            </li>
+          </ul>
+        </section>
+      </aside>
+    </div>
   </main>
 
   <footer class="site-footer">
@@ -35,6 +76,11 @@
 
     const list = document.getElementById("post-list");
     const sorted = [...posts].sort((a, b) => b.date.localeCompare(a.date));
+
+    const totalWords = sorted.reduce((sum, post) => sum + postStats(post).words, 0);
+    document.getElementById("stat-posts").textContent = sorted.length;
+    document.getElementById("stat-words").textContent = totalWords.toLocaleString("en-US");
+    document.getElementById("stat-updated").textContent = sorted.length ? formatDate(sorted[0].date) : "—";
 
     function renderPosts() {
       if (sorted.length === 0) {
