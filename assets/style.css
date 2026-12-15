@@ -1463,10 +1463,15 @@ main.has-side {
 
 
 /* About page social links */
-.social-links {
+.talk-head {
   display: flex;
+  align-items: center;
   gap: 0.65rem;
-  margin-top: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.talk-head h2 {
+  margin: 0;
 }
 
 .social-link {
