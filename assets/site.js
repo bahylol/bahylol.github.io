@@ -243,3 +243,157 @@ function renderInline(text) {
     initTerminal();
   }
 })();
+
+// Lightbox for images inside posts (click to view larger + zoom)
+(function () {
+  let lightbox = null;
+  let imgEl = null;
+  let zoomLabel = null;
+  let stage = null;
+  let currentImage = null;
+  let zoom = 1;
+  let lastFocused = null;
+
+  const STEPS = [0.5, 0.75, 1, 1.25, 1.5, 2, 2.5, 3, 4];
+
+  function buildLightbox() {
+    lightbox = document.createElement("div");
+    lightbox.className = "lightbox";
+    lightbox.id = "lightbox";
+    lightbox.hidden = true;
+    lightbox.setAttribute("role", "dialog");
+    lightbox.setAttribute("aria-modal", "true");
+    lightbox.setAttribute("aria-label", "Image viewer");
+    lightbox.innerHTML = `
+      <div class="lightbox-card">
+        <header class="lightbox-head">
+          <span class="lightbox-title" id="lightbox-title">image</span>
+          <div class="lightbox-controls">
+            <button class="lightbox-btn" type="button" data-zoom="out" aria-label="Zoom out">&minus;</button>
+            <span class="lightbox-zoom" id="lightbox-zoom" aria-live="polite">100%</span>
+            <button class="lightbox-btn" type="button" data-zoom="in" aria-label="Zoom in">+</button>
+            <button class="lightbox-btn" type="button" data-zoom="reset" aria-label="Reset zoom">fit</button>
+            <button class="lightbox-btn lightbox-close" type="button" aria-label="Close image viewer">&times;</button>
+          </div>
+        </header>
+        <div class="lightbox-stage" id="lightbox-stage">
+          <img class="lightbox-img" id="lightbox-img" alt="">
+        </div>
+      </div>`;
+    document.body.appendChild(lightbox);
+
+    imgEl = lightbox.querySelector("#lightbox-img");
+    zoomLabel = lightbox.querySelector("#lightbox-zoom");
+    stage = lightbox.querySelector("#lightbox-stage");
+    const title = lightbox.querySelector("#lightbox-title");
+
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) close();
+      const btn = e.target.closest("[data-zoom]");
+      if (!btn) return;
+      const action = btn.dataset.zoom;
+      if (action === "in") zoomStep(1);
+      if (action === "out") zoomStep(-1);
+      if (action === "reset") setZoom(1);
+    });
+
+    lightbox.querySelector(".lightbox-close").addEventListener("click", close);
+
+    imgEl.addEventListener("dblclick", () => {
+      setZoom(zoom === 1 ? 2 : 1);
+    });
+
+    stage.addEventListener(
+      "wheel",
+      (e) => {
+        if (!e.ctrlKey) return;
+        e.preventDefault();
+        zoomStep(e.deltaY < 0 ? 1 : -1);
+      },
+      { passive: false }
+    );
+
+    document.addEventListener("keydown", (e) => {
+      if (lightbox.hidden) return;
+      if (e.key === "Escape") {
+        e.preventDefault();
+        close();
+      } else if (e.key === "+" || e.key === "=") {
+        e.preventDefault();
+        zoomStep(1);
+      } else if (e.key === "-" || e.key === "_") {
+        e.preventDefault();
+        zoomStep(-1);
+      } else if (e.key === "0") {
+        e.preventDefault();
+        setZoom(1);
+      }
+    });
+  }
+
+  function setZoom(value) {
+    zoom = Math.min(STEPS[STEPS.length - 1], Math.max(STEPS[0], value));
+    imgEl.style.width = zoom * 100 + "%";
+    zoomLabel.textContent = Math.round(zoom * 100) + "%";
+  }
+
+  function zoomStep(dir) {
+    let idx = 0;
+    if (dir > 0) {
+      idx = STEPS.findIndex((s) => s > zoom + 0.001);
+      if (idx === -1) idx = STEPS.length - 1;
+    } else {
+      for (let i = STEPS.length - 1; i >= 0; i--) {
+        if (STEPS[i] < zoom - 0.001) {
+          idx = i;
+          break;
+        }
+      }
+      if (STEPS[idx] >= zoom - 0.001) idx = 0;
+    }
+    setZoom(STEPS[idx]);
+  }
+
+  function open(img) {
+    if (!lightbox) buildLightbox();
+    currentImage = img;
+    lastFocused = document.activeElement;
+    const alt = img.getAttribute("alt") || "Image";
+    imgEl.src = img.currentSrc || img.src;
+    imgEl.alt = alt;
+    lightbox.querySelector("#lightbox-title").textContent = alt;
+    setZoom(1);
+    lightbox.hidden = false;
+    document.body.classList.add("lightbox-open");
+    stage.scrollTop = 0;
+    stage.scrollLeft = 0;
+    lightbox.querySelector(".lightbox-close").focus();
+  }
+
+  function close() {
+    if (!lightbox || lightbox.hidden) return;
+    lightbox.hidden = true;
+    document.body.classList.remove("lightbox-open");
+    imgEl.removeAttribute("src");
+    imgEl.style.width = "100%";
+    if (currentImage) {
+      currentImage.focus({ preventScroll: true });
+      currentImage = null;
+    }
+  }
+
+  document.addEventListener("click", (e) => {
+    const img = e.target.closest("article .content img");
+    if (!img) return;
+    e.preventDefault();
+    open(img);
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    const img = e.target.closest && e.target.closest("article .content img");
+    if (!img) return;
+    e.preventDefault();
+    open(img);
+  });
+})();

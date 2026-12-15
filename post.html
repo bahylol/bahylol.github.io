@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Post — Bahy's Blog</title>
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-  <link rel="stylesheet" href="assets/style.css?v=20">
+  <link rel="stylesheet" href="assets/style.css?v=21">
 </head>
 <body>
   <div class="read-progress" aria-hidden="true"><div class="fill" id="read-fill"></div></div>
@@ -28,8 +28,8 @@
     &copy; <span id="year"></span> Bahy.
   </footer>
 
-  <script src="assets/posts.js?v=20"></script>
-  <script src="assets/site.js?v=20"></script>
+  <script src="assets/posts.js?v=21"></script>
+  <script src="assets/site.js?v=21"></script>
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
 
@@ -53,7 +53,7 @@
       }
       if (block.type === "image") {
         const caption = block.caption ? `<figcaption>${renderInline(block.caption)}</figcaption>` : "";
-        return `<figure class="post-figure"><img src="${escapeHtml(block.src)}" alt="${escapeHtml(block.alt || "")}" loading="lazy" decoding="async">${caption}</figure>`;
+        return `<figure class="post-figure"><img src="${escapeHtml(block.src)}" alt="${escapeHtml(block.alt || "")}" loading="lazy" decoding="async" tabindex="0" title="Click to view larger">${caption}</figure>`;
       }
       return "";
     }
