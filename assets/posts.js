@@ -1,6 +1,40 @@
 // Blog posts. Newest can be added anywhere — the homepage sorts by date.
 const posts = [
   {
+    slug: "dummy-post-one",
+    cover: "assets/images/dummy-cover-1.svg",
+    title: "Dummy Post: Testing the Layout",
+    date: "2026-12-15",
+    excerpt: "A placeholder post for testing the homepage layout, right sidebar stats, table of contents, and archive scrolling.",
+    content: [
+      { type: "p", text: "This is a dummy post used for testing the blog layout. It has a few sections so the table of contents is generated properly." },
+      { type: "h2", text: "First Section" },
+      { type: "p", text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. This paragraph exists only so the layout has enough content to scroll and test the reading experience." },
+      { type: "ul", items: ["Dummy bullet one", "Dummy bullet two", "Dummy bullet three"] },
+      { type: "h2", text: "Second Section" },
+      { type: "p", text: "Curabitur pretium tincidunt lacus. Nullam eu ante vel est convallis dignissim. Fusce suscipit, ante id accumsan tempus, nisl nunc tempus quam, eu dictum sem velit a purus." },
+      { type: "p", text: "Clicking this post in the homepage archive should scroll smoothly to its card above." },
+      { type: "h2", text: "Third Section" },
+      { type: "p", text: "That's all for this test post. Replace or remove it whenever real content is ready." }
+    ]
+  },
+  {
+    slug: "dummy-post-two",
+    cover: "assets/images/dummy-cover-2.svg",
+    title: "Another Dummy Post: Scroll Targets",
+    date: "2026-11-02",
+    excerpt: "A second dummy post to test multiple entries in the archive timeline, stats calculation, and smooth scrolling.",
+    content: [
+      { type: "p", text: "This is the second dummy post. It helps verify how multiple posts look on the homepage and in the archive timeline." },
+      { type: "h2", text: "Why This Post Exists" },
+      { type: "p", text: "With more than one post, the archive timeline groups entries under the year and each item scrolls to its matching card on the homepage." },
+      { type: "h2", text: "Things to Test" },
+      { type: "ul", items: ["Archive timeline with multiple entries", "Word count and reading time stats", "Smooth scrolling to cards"] },
+      { type: "h2", text: "Final Notes" },
+      { type: "p", text: "Delete both dummy posts from assets/posts.js once you've finished testing." }
+    ]
+  },
+  {
     slug: "htb-coae-review",
     cover: "assets/images/htb-coae-cover.png",
     title: "Certified Offensive AI Expert (HTB COAE) - Review",

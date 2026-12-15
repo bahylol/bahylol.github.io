@@ -20,18 +20,7 @@
 
   <main class="has-side">
     <div class="home-layout">
-      <aside class="home-archive" aria-label="Archive timeline">
-        <p class="archive-title">// archive</p>
-        <ol class="archive-list" id="archive-list"></ol>
-      </aside>
-
-      <div class="home-main">
-        <h1>Latest Posts</h1>
-        <p class="lead">Built with vibes, wrote from caffeine and late nights.</p>
-        <div id="post-list" class="post-list"></div>
-      </div>
-
-      <aside class="home-side" aria-label="Blog info">
+      <aside class="home-side" aria-label="Blog info and archive">
         <section class="side-card">
           <p class="side-title">// stats</p>
           <dl class="side-stats">
@@ -40,7 +29,18 @@
             <div><dt>last update</dt><dd id="stat-updated">&mdash;</dd></div>
           </dl>
         </section>
+
+        <section class="archive-section" aria-label="Archive timeline">
+          <p class="archive-title">// archive</p>
+          <ol class="archive-list" id="archive-list"></ol>
+        </section>
       </aside>
+
+      <div class="home-main">
+        <h1>Latest Posts</h1>
+        <p class="lead">Built with vibes, wrote from caffeine and late nights.</p>
+        <div id="post-list" class="post-list"></div>
+      </div>
     </div>
   </main>
 
@@ -75,7 +75,7 @@
           const year = post.date.slice(0, 4);
           const yearLabel = year !== lastYear ? `<li class="archive-year">${year}</li>` : "";
           lastYear = year;
-          return `${yearLabel}<li class="archive-item"><a href="post.html?post=${encodeURIComponent(post.slug)}"><span class="archive-date">${formatMonthDay(post.date)}</span><span class="archive-post-title">${escapeHtml(post.title)}</span></a></li>`;
+          return `${yearLabel}<li class="archive-item"><a href="#post-${escapeHtml(post.slug)}" data-post-slug="${escapeHtml(post.slug)}"><span class="archive-date">${formatMonthDay(post.date)}</span><span class="archive-post-title">${escapeHtml(post.title)}</span></a></li>`;
         })
         .join("");
     }
@@ -89,7 +89,7 @@
             (post) => {
               const stats = postStats(post);
               return `
-          <a class="post-card" href="post.html?post=${encodeURIComponent(post.slug)}">
+          <a class="post-card" id="post-${escapeHtml(post.slug)}" href="post.html?post=${encodeURIComponent(post.slug)}">
             <img class="post-cover" src="${escapeHtml(post.cover || "assets/images/htb-coae-cover.png")}" alt="" loading="lazy">
             <div class="post-card-body">
               <p class="meta">${formatDate(post.date)} &middot; ${stats.words} words &middot; ${stats.minutes} min read</p>
@@ -105,6 +105,19 @@
     }
 
     renderPosts();
+
+    archiveList.addEventListener("click", (e) => {
+      const link = e.target.closest('a[href^="#"]');
+      if (!link) return;
+      const target = document.querySelector(link.getAttribute("href"));
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      history.replaceState(null, "", link.getAttribute("href"));
+      document.querySelectorAll(".post-highlight").forEach((el) => el.classList.remove("post-highlight"));
+      target.classList.add("post-highlight");
+      setTimeout(() => target.classList.remove("post-highlight"), 1500);
+    });
   </script>
 </body>
 </html>
