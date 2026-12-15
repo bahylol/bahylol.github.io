@@ -263,7 +263,15 @@ function renderInline(text) {
   let stage = null;
   let currentImage = null;
   let zoom = 1;
+  let panX = 0;
+  let panY = 0;
   let lastFocused = null;
+  let dragging = false;
+  let dragStartX = 0;
+  let dragStartY = 0;
+  let startPanX = 0;
+  let startPanY = 0;
+  let lastWheelAt = 0;
 
   const STEPS = [0.5, 0.75, 1, 1.25, 1.5, 2, 2.5, 3, 4];
 
@@ -278,7 +286,6 @@ function renderInline(text) {
     lightbox.innerHTML = `
       <div class="lightbox-card">
         <header class="lightbox-head">
-          <span class="lightbox-title" id="lightbox-title">image</span>
           <div class="lightbox-controls">
             <button class="lightbox-btn" type="button" data-zoom="out" aria-label="Zoom out">&minus;</button>
             <span class="lightbox-zoom" id="lightbox-zoom" aria-live="polite">100%</span>
@@ -288,7 +295,7 @@ function renderInline(text) {
           </div>
         </header>
         <div class="lightbox-stage" id="lightbox-stage">
-          <img class="lightbox-img" id="lightbox-img" alt="">
+          <img class="lightbox-img" id="lightbox-img" alt="" draggable="false">
         </div>
       </div>`;
     document.body.appendChild(lightbox);
@@ -296,7 +303,6 @@ function renderInline(text) {
     imgEl = lightbox.querySelector("#lightbox-img");
     zoomLabel = lightbox.querySelector("#lightbox-zoom");
     stage = lightbox.querySelector("#lightbox-stage");
-    const title = lightbox.querySelector("#lightbox-title");
 
     lightbox.addEventListener("click", (e) => {
       if (e.target === lightbox) close();
@@ -305,20 +311,62 @@ function renderInline(text) {
       const action = btn.dataset.zoom;
       if (action === "in") zoomStep(1);
       if (action === "out") zoomStep(-1);
-      if (action === "reset") setZoom(1);
+      if (action === "reset") setZoom(1, false);
     });
 
     lightbox.querySelector(".lightbox-close").addEventListener("click", close);
 
     imgEl.addEventListener("dblclick", () => {
-      setZoom(zoom === 1 ? 2 : 1);
+      setZoom(zoom === 1 ? 2 : 1, false);
     });
 
+    // Drag to pan when zoomed in (no scrollbars).
+    imgEl.addEventListener("pointerdown", (e) => {
+      if (zoom <= 1) return;
+      dragging = true;
+      dragStartX = e.clientX;
+      dragStartY = e.clientY;
+      startPanX = panX;
+      startPanY = panY;
+      try {
+        imgEl.setPointerCapture(e.pointerId);
+      } catch (err) {
+        /* ignore */
+      }
+      applyTransform();
+      e.preventDefault();
+    });
+
+    imgEl.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      panX = startPanX + (e.clientX - dragStartX);
+      panY = startPanY + (e.clientY - dragStartY);
+      clampPan();
+      applyTransform();
+    });
+
+    function endDrag(e) {
+      if (!dragging) return;
+      dragging = false;
+      try {
+        imgEl.releasePointerCapture(e.pointerId);
+      } catch (err) {
+        /* ignore */
+      }
+      applyTransform();
+    }
+    imgEl.addEventListener("pointerup", endDrag);
+    imgEl.addEventListener("pointercancel", endDrag);
+
+    // Zoom with the mouse wheel instead of scrolling the image.
     stage.addEventListener(
       "wheel",
       (e) => {
-        if (!e.ctrlKey) return;
+        if (lightbox.hidden) return;
         e.preventDefault();
+        const now = Date.now();
+        if (now - lastWheelAt < 120) return;
+        lastWheelAt = now;
         zoomStep(e.deltaY < 0 ? 1 : -1);
       },
       { passive: false }
@@ -337,15 +385,41 @@ function renderInline(text) {
         zoomStep(-1);
       } else if (e.key === "0") {
         e.preventDefault();
-        setZoom(1);
+        setZoom(1, false);
       }
     });
   }
 
-  function setZoom(value) {
+  function applyTransform() {
+    imgEl.style.transform = `translate(${panX}px, ${panY}px) scale(${zoom})`;
+    if (zoom <= 1) {
+      imgEl.style.cursor = "zoom-in";
+    } else {
+      imgEl.style.cursor = dragging ? "grabbing" : "grab";
+    }
+  }
+
+  function clampPan() {
+    if (zoom <= 1) {
+      panX = 0;
+      panY = 0;
+      return;
+    }
+    const maxX = Math.max(0, (imgEl.offsetWidth * zoom - stage.clientWidth) / 2);
+    const maxY = Math.max(0, (imgEl.offsetHeight * zoom - stage.clientHeight) / 2);
+    panX = Math.min(maxX, Math.max(-maxX, panX));
+    panY = Math.min(maxY, Math.max(-maxY, panY));
+  }
+
+  function setZoom(value, keepPan) {
     zoom = Math.min(STEPS[STEPS.length - 1], Math.max(STEPS[0], value));
-    imgEl.style.width = zoom * 100 + "%";
+    if (!keepPan || zoom <= 1) {
+      panX = 0;
+      panY = 0;
+    }
     zoomLabel.textContent = Math.round(zoom * 100) + "%";
+    clampPan();
+    applyTransform();
   }
 
   function zoomStep(dir) {
@@ -362,7 +436,7 @@ function renderInline(text) {
       }
       if (STEPS[idx] >= zoom - 0.001) idx = 0;
     }
-    setZoom(STEPS[idx]);
+    setZoom(STEPS[idx], true);
   }
 
   function open(img) {
@@ -372,12 +446,10 @@ function renderInline(text) {
     const alt = img.getAttribute("alt") || "Image";
     imgEl.src = img.currentSrc || img.src;
     imgEl.alt = alt;
-    lightbox.querySelector("#lightbox-title").textContent = alt;
-    setZoom(1);
+    dragging = false;
+    setZoom(1, false);
     lightbox.hidden = false;
     document.body.classList.add("lightbox-open");
-    stage.scrollTop = 0;
-    stage.scrollLeft = 0;
     lightbox.querySelector(".lightbox-close").focus();
   }
 
@@ -386,7 +458,9 @@ function renderInline(text) {
     lightbox.hidden = true;
     document.body.classList.remove("lightbox-open");
     imgEl.removeAttribute("src");
-    imgEl.style.width = "100%";
+    zoom = 1;
+    panX = 0;
+    panY = 0;
     if (currentImage) {
       currentImage.focus({ preventScroll: true });
       currentImage = null;
