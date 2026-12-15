@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bahy's Blog</title>
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-  <link rel="stylesheet" href="assets/style.css?v=25">
+  <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
   <header class="site-header">
@@ -20,30 +20,50 @@
 
   <main>
     <h1>Latest Posts</h1>
-    <p class="lead">Thoughts on code, security, and side projects.</p>
-    <div id="post-list" class="post-list"></div>
+    <p class="lead">Built with vibes, wrote from caffeine and late nights.</p>
+    <div id="post-list" class="post-list" aria-busy="true">
+      <div class="post-card skeleton-card" aria-hidden="true">
+        <div class="skeleton-cover"></div>
+        <div class="post-card-body">
+          <div class="skeleton-line sk-meta"></div>
+          <div class="skeleton-line sk-title"></div>
+          <div class="skeleton-line sk-text"></div>
+          <div class="skeleton-line sk-text sk-short"></div>
+        </div>
+      </div>
+      <div class="post-card skeleton-card" aria-hidden="true">
+        <div class="skeleton-cover"></div>
+        <div class="post-card-body">
+          <div class="skeleton-line sk-meta"></div>
+          <div class="skeleton-line sk-title"></div>
+          <div class="skeleton-line sk-text"></div>
+          <div class="skeleton-line sk-text sk-short"></div>
+        </div>
+      </div>
+    </div>
   </main>
 
   <footer class="site-footer">
     &copy; <span id="year"></span> Bahy.
   </footer>
 
-  <script src="assets/posts.js?v=25"></script>
-  <script src="assets/site.js?v=25"></script>
+  <script src="assets/posts.js"></script>
+  <script src="assets/site.js"></script>
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
 
     const list = document.getElementById("post-list");
     const sorted = [...posts].sort((a, b) => b.date.localeCompare(a.date));
 
-    if (sorted.length === 0) {
-      list.innerHTML = "<p class=\"lead\">No posts yet. Check back soon!</p>";
-    } else {
-      list.innerHTML = sorted
-        .map(
-          (post) => {
-            const stats = postStats(post);
-            return `
+    function renderPosts() {
+      if (sorted.length === 0) {
+        list.innerHTML = "<p class=\"lead\">No posts yet. Check back soon!</p>";
+      } else {
+        list.innerHTML = sorted
+          .map(
+            (post) => {
+              const stats = postStats(post);
+              return `
           <a class="post-card" href="post.html?post=${encodeURIComponent(post.slug)}">
             <img class="post-cover" src="${escapeHtml(post.cover || "assets/images/htb-coae-cover.png")}" alt="" loading="lazy">
             <div class="post-card-body">
@@ -52,10 +72,14 @@
               <p class="excerpt">${escapeHtml(post.excerpt)}</p>
             </div>
           </a>`;
-          }
-        )
-        .join("");
+            }
+          )
+          .join("");
+      }
+      list.setAttribute("aria-busy", "false");
     }
+
+    setTimeout(renderPosts, 350);
   </script>
 </body>
 </html>

@@ -1049,7 +1049,7 @@ body.lightbox-open {
 
 /* Post table of contents layout: TOC on the left, article centered */
 main.has-toc {
-  max-width: 1180px;
+  max-width: 1280px;
 }
 
 .post-layout {
@@ -1064,7 +1064,7 @@ main.has-toc {
   grid-row: 1;
   justify-self: start;
   width: 100%;
-  max-width: 190px;
+  max-width: 225px;
 }
 
 .post-layout > article {
@@ -1077,17 +1077,17 @@ main.has-toc {
   position: sticky;
   top: 5.5rem;
   border-left: 1px solid var(--border);
-  padding-left: 1rem;
+  padding-left: 1.1rem;
   font-family: var(--mono);
-  font-size: 0.78rem;
-  line-height: 1.45;
+  font-size: 0.92rem;
+  line-height: 1.5;
 }
 
 .toc-title {
   color: var(--accent-dim);
-  font-size: 0.7rem;
+  font-size: 0.8rem;
   letter-spacing: 0.03em;
-  margin: 0 0 0.7rem;
+  margin: 0 0 0.75rem;
 }
 
 .toc ol {
@@ -1096,7 +1096,7 @@ main.has-toc {
   padding: 0;
   counter-reset: toc;
   display: grid;
-  gap: 0.5rem;
+  gap: 0.6rem;
 }
 
 .toc li {
@@ -1105,7 +1105,7 @@ main.has-toc {
 
 .toc a {
   display: flex;
-  gap: 0.45rem;
+  gap: 0.5rem;
   color: var(--muted);
   transition: color 0.15s ease;
 }
@@ -1113,8 +1113,8 @@ main.has-toc {
 .toc a::before {
   content: counter(toc, decimal-leading-zero);
   color: var(--accent-dim);
-  font-size: 0.68rem;
-  padding-top: 0.1rem;
+  font-size: 0.78rem;
+  padding-top: 0.12rem;
   flex: none;
 }
 
@@ -1206,5 +1206,81 @@ body.zen-mode .post-layout > article {
   .zen-toggle,
   .toc {
     display: none;
+  }
+}
+
+
+/* Homepage loading skeleton */
+.skeleton-card {
+  pointer-events: none;
+  cursor: default;
+}
+
+.skeleton-card:hover {
+  transform: none;
+  border-color: var(--border);
+  box-shadow: none;
+}
+
+.skeleton-card .post-card-body {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.skeleton-cover,
+.skeleton-line {
+  background: linear-gradient(
+    100deg,
+    rgba(255, 255, 255, 0.035) 20%,
+    rgba(95, 227, 154, 0.12) 45%,
+    rgba(255, 255, 255, 0.05) 70%,
+    rgba(255, 255, 255, 0.035) 100%
+  );
+  background-size: 300% 100%;
+  animation: skeleton-shimmer 1.5s ease-in-out infinite;
+}
+
+.skeleton-cover {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.skeleton-line {
+  border-radius: 5px;
+  height: 0.72rem;
+}
+
+.sk-meta {
+  width: 42%;
+  height: 0.6rem;
+}
+
+.sk-title {
+  width: 72%;
+  height: 1.05rem;
+}
+
+.sk-text {
+  width: 94%;
+}
+
+.sk-short {
+  width: 58%;
+}
+
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-cover,
+  .skeleton-line {
+    animation: none;
   }
 }
