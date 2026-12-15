@@ -1429,6 +1429,9 @@ main.has-side {
   display: inline-grid;
   cursor: default;
   outline: none;
+  font-size: 1.4rem;
+  line-height: 1.4;
+  font-weight: 500;
 }
 
 .about-tagline > span {
