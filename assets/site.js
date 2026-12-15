@@ -46,10 +46,10 @@ function renderInline(text) {
     role: "developer & security enthusiast",
     bio: "Hi! I'm Bahy, a developer and security enthusiast. I built this blog to share what I'm learning, working on, and thinking about.",
     topics: [
-      "Software development and engineering practices",
-      "Web and application security",
-      "Side projects and experiments",
-      "Notes from things I learn"
+      "Offensive agentic workflows and harness development",
+      "AI security",
+      "Dark web monitoring",
+      "Threat actor attribution"
     ],
     github: "https://github.com/bahylol"
   };
