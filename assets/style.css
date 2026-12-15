@@ -1215,7 +1215,7 @@ body.zen-mode .post-layout > article {
 
 /* Homepage sidebars: archive timeline (left) + stats (right) */
 main.has-side {
-  max-width: 1280px;
+  max-width: 1360px;
 }
 
 .home-layout {
@@ -1234,7 +1234,7 @@ main.has-side {
 .home-side {
   grid-column: 1;
   grid-row: 1;
-  justify-self: end;
+  justify-self: start;
   width: 100%;
   max-width: 225px;
   position: sticky;
