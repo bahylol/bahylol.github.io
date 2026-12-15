@@ -48,7 +48,7 @@ function renderInline(text) {
     topics: [
       "Offensive agentic workflows and harness development",
       "AI security",
-      "Dark web monitoring",
+      "Dark web and Telegram monitoring",
       "Threat actor attribution"
     ],
     github: "https://github.com/bahylol"
